@@ -49,7 +49,7 @@ Mengintegrasikan data statistik Profil Desa dan Kelurahan (Prodeskel) dengan bat
 
 ## System Highlights
 
-Data terverifikasi langsung dari basis data aktual `bentang_lampung` (`16 Desember 2026`):
+Data terverifikasi langsung dari basis data aktual `bentang_lampung` :
 
 | Cakupan | Nilai Terverifikasi |
 |---|---|
