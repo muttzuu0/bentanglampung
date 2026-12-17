@@ -1,0 +1,104 @@
+# ──────────────────────────────────────────────────────────────
+# BENTANG Lampung — Repository .gitignore
+# ──────────────────────────────────────────────────────────────
+
+# Dependencies
+node_modules/
+vendor/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+etl/logs/*.log
+
+# Build output
+dist/
+build/
+*.js.map
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Private keys, certificates & local secrets
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets/
+.secrets/
+
+# IDE
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+.nyc_output/
+
+# Laravel
+/backend/vendor/
+/backend/storage/*
+!/backend/storage/app/
+!/backend/storage/app/public/
+!/backend/storage/framework/
+!/backend/storage/framework/cache/
+!/backend/storage/framework/sessions/
+!/backend/storage/framework/testing/
+!/backend/storage/framework/views/
+!/backend/storage/logs/
+/backend/bootstrap/cache/*
+
+# Frontend
+/frontend/node_modules/
+/frontend/dist/
+/frontend/build/
+/frontend/.chrome-desktop/
+/frontend/.chrome-mobile/
+
+# Podman / Container
+*.tar
+podman-compose.override.yml
+
+# Database Backups & Dumps (Local only, never commit dumps to git)
+database/backups/*
+!database/backups/.gitkeep
+!database/backups/README.md
+*.dump
+*.bak
+
+# Temporary & Testing Artifacts
+tmp/
+temp/
+.cache/
+cookies.txt
+*.cookie
+psysh_history
+.phpunit.result.cache
+*.sqlite
+*.sqlite-journal
+

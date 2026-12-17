@@ -1,0 +1,5 @@
+kode_wilayah,nama_wilayah,tingkat,kode_parent,luas_wilayah
+18,Lampung,Provinsi,,35376
+18.01,Lampung Selatan,Kabupaten,18,2109
+18.01.01,Natar,Kecamatan,18.01,250.88
+18.01.01.2001,Maju Jaya,Desa,18.01.01,10.5
