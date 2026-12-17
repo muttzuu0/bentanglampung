@@ -23,8 +23,6 @@ Mengintegrasikan data statistik Profil Desa dan Kelurahan (Prodeskel) dengan bat
 
 ## Application Preview
 
-> Tangkapan layar berikut diambil langsung dari aplikasi aktual yang berjalan pada lingkungan lokal (`localhost`, resolusi `1440×900`, `16 Desember 2026`) menggunakan data basis data kanonik aktual tanpa rekayasa mockup. *(Tangkapan layar panel administrator tidak disertakan karena memerlukan sesi autentikasi MFA, dan rekaman GIF demo belum tersedia karena keterbatasan encoder `ffmpeg` lokal.)*
-
 <p align="center">
   <img src="docs/assets/screenshots/01-landing-page.png" alt="Landing Page Bentang Lampung" width="100%" />
   <br />
