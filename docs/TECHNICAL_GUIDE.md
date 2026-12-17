@@ -14,8 +14,6 @@ Panduan teknis terpadu untuk arsitektur sistem, referensi REST API, setup basis 
 4. [Setup Database & Pemisahan 4 Role PostgreSQL](#4-setup-database--pemisahan-4-role-postgresql)
 5. [Konfigurasi Environment (Backend, Testing, Frontend, ETL)](#5-konfigurasi-environment-backend-testing-frontend-etl)
 6. [Instalasi Mesin Baru & Pipeline Dataset](#6-instalasi-mesin-baru--pipeline-dataset)
-7. [Persiapan Deployment Produksi](#7-persiapan-deployment-produksi)
-8. [Troubleshooting, Pemeliharaan & Serah Terima](#8-troubleshooting-pemeliharaan--serah-terima)
 
 ---
 
@@ -253,29 +251,3 @@ Pastikan pada `backend/.env` produksi: `APP_ENV=production`, `APP_DEBUG=false`, 
 
 ---
 
-## 8. Troubleshooting, Pemeliharaan & Serah Terima
-
-### Troubleshooting Umum
-
-| Gejala | Penyebab Umum | Solusi |
-|---|---|---|
-| `HTTP 419 CSRF token mismatch` saat login | `SANCTUM_STATEFUL_DOMAINS`, `CORS_ALLOWED_ORIGINS`, atau `SESSION_DOMAIN` tidak cocok dengan host browser; atau `SESSION_SECURE_COOKIE=true` di HTTP lokal. | Samakan host/port di `backend/.env`, set `SESSION_SECURE_COOKIE=false` hanya di HTTP lokal, jalankan `php artisan config:clear`. |
-| `SQLSTATE[08006] password authentication failed` | Password role tidak sinkron atau karakter spesial (`#`) tidak dikutip. | Bungkus nilai `DB_PASSWORD` dengan tanda kutip `"..."` di `.env` dan restart backend. |
-| `Fail-safe testing aktif` saat PHPUnit | `backend/.env.testing` belum diset atau mengarah ke `bentang_lampung`. | Lengkapi `backend/.env.testing` dari `.env.testing.example` dengan target `bentang_test` dan role `bentang_test_user`. |
-| `The "intl" PHP extension is required` | Ekstensi `php_intl` belum aktif pada `php.ini`. | Aktifkan `extension=intl` (Windows) atau pasang `php8.4-intl` (Linux). |
-| Email OTP / Reset Password gagal (`HTTP 503`) | Kredensial SMTP tidak valid atau port terblokir firewall. | Periksa `backend/storage/logs/laravel.log` dan verifikasi konfigurasi `MAIL_*`. |
-| Ingestion `.xls` gagal | `python` tidak tersedia di `PATH` atau paket `xlrd` belum terpasang. | Pasang Python 3 dan `pip install xlrd`. |
-
-### Pemeliharaan Rutin & Kebijakan Backup
-
-- **Backup & Restore:** Jadwalkan `pg_dump -Fc` harian di luar repository Git (retensi lokal 14 hari + salinan off-site terenkripsi) dan lakukan uji restore berkala ke database scratch. Prosedur lengkap tersedia pada [database/backups/README.md](../database/backups/README.md).
-- **Kebijakan Dataset & Backup Sensitif:** Backup mentah (`*.dump`, `*.sql`) memuat akun pengguna & hash kredensial sehingga dilarang masuk Git. Dataset mentah Prodeskel dan batas wilayah (`datalampung/`) didistribusikan terpisah melalui kanal internal instansi hingga izin redistribusi publik terverifikasi.
-
-### Checklist Serah Terima Instansi
-
-- [ ] Akses repository GitHub diserahkan/ditransfer ke akun resmi instansi.
-- [ ] Seluruh kredensial awal (PostgreSQL, akun administrator, SMTP) telah dirotasi ke kredensial resmi instansi.
-- [ ] Pemisahan 4 role PostgreSQL (`database/scripts/security/01..04*.sql`) telah diterapkan dan diverifikasi via metadata read-only.
-- [ ] MFA (`AUTH_ENFORCE_MFA=true`) aktif pada seluruh akun administrator.
-- [ ] Kebijakan penyimpanan, hak distribusi dataset (`datalampung/`), dan lisensi source code telah ditetapkan secara resmi.
-- [ ] Backup awal format `-Fc` telah dibuat, diverifikasi checksum & TOC, serta disimpan di luar Git.
